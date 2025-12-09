@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Kemas Mohamad Rhafa Fakhransyah</title>
+</head><link rel="stylesheet" type="text/css" href="styles.css">
+<body>s.css
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher</title>
+    <style>
+        body {
+     font-family: 'Times New Roman', Times, serif, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #c0c0c0;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7f3e7;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+            white-space: pre-wrap; /* Untuk menjaga format teks */
+        }
+    </style>
+</head>
+<body>
+    <h1>Caesar Cipher</h1>
+    <label for="text">Masukkan Teks:</label>
+    <textarea id="text" rows="4" placeholder="Masukkan teks untuk dienkripsi atau dekripsi..."></textarea>
+    
+    <label for="shift">Nilai Shift (1-25):</label>
+    <input type="number" id="shift" min="1" max="25" value="3" placeholder="Contoh: 3">
+    
+    <button onclick="encrypt()">Enkripsi</button>
+    <button onclick="decrypt()">Deskripsi</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function caesarCipher(text, shift, encrypt = true) {
+            let result = "";
+            shift = encrypt ? shift : -shift; // Untuk decrypt, geser ke belakang
+            for (let char of text) {
+                if (char >= 'A' && char <= 'Z') {
+                    result += String.fromCharCode((char.charCodeAt(0) - 65 + shift) % 26 + 65);
+                } else if (char >= 'a' && char <= 'z') {
+                    result += String.fromCharCode((char.charCodeAt(0) - 97 + shift) % 26 + 97);
+                } else {
+                    result += char; // Karakter non-huruf tetap sama
+                }
+            }
+            return result;
+        }
+
+        function encrypt() {
+            const text = document.getElementById('text').value;
+            const shift = parseInt(document.getElementById('shift').value);
+            const result = caesarCipher(text, shift, true);
+            document.getElementById('result').innerText = "Hasil Enkripsi: " + result;
+        }
+
+        function decrypt() {
+            const text = document.getElementById('text').value;
+            const shift = parseInt(document.getElementById('shift').value);
+            const result = caesarCipher(text, shift, false);
+            document.getElementById('result').innerText = "Hasil Dekripsi: " + result;
+        }
+    </script>
+</body>
+</html>
+</body>
+</html> 
